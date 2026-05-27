@@ -1,0 +1,11 @@
+# lightning.pytorch==2.6.1
+data:
+  dataset: data/training_nl_120
+  tokenized_dataset: data/training_nl_120_dmbert
+  tagset: resources/tagset.json
+  batch_size: 16
+  num_workers: 18
+  pretrained_model: distilbert/distilbert-base-multilingual-cased
+model:
+  learning_rate: 4.0e-05
+  num_labels: 7

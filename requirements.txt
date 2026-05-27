@@ -1,0 +1,6 @@
+click
+datasets
+jsonargparse[signatures]
+lightning==2.6.1
+transformers==5.3.0
+wandb

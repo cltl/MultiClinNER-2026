@@ -1,0 +1,19 @@
+# lightning.pytorch==2.6.1
+seed_everything: 42
+data:
+  dataset: data/testing_nl_150
+  tagset: resources/tagset.json
+  batch_size: 32
+  num_workers: 18
+  pretrained_model: CLTL/MedRoBERTa.nl
+trainer:
+  accelerator: auto
+  strategy: auto
+  devices: auto
+  num_nodes: 1
+  limit_predict_batches: null
+  callbacks:
+    - class_path: postprocess.PredictionWriter
+      init_args:
+        output_path: multiCLINAI/0ebtt95m/predictions.tsv
+ckpt_path: multiCLINAI/0ebtt95m/checkpoints/last.ckpt

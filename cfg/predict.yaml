@@ -1,0 +1,14 @@
+# lightning.pytorch==2.6.1
+seed_everything: 42
+trainer:
+  accelerator: auto
+  strategy: auto
+  devices: auto
+  num_nodes: 1
+  callbacks:
+    - class_path: postprocess.PredictionWriter
+      init_args:
+        output_path: multiCLINAI/ccdjp9gj/predictions.csv
+        dataset_path: data/testing_nl_150
+        write_interval: batch_and_epoch
+ckpt_path: multiCLINAI/ccdjp9gj/checkpoints/last.ckpt

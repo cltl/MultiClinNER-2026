@@ -1,0 +1,11 @@
+{
+  "O": 0,
+  "B-DISEASE": 1,
+  "I-DISEASE": 2,
+  "B-SYMPTOM": 3,
+  "I-SYMPTOM": 4,
+  "B-SINTOMA": 3,
+  "I-SINTOMA": 4,
+  "B-PROCEDURE": 5,
+  "I-PROCEDURE": 6
+}

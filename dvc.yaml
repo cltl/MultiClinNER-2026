@@ -1,0 +1,61 @@
+stages:
+  testing-data-all:
+    cmd: uv run src/preprocess.py testing -m 150 
+    deps:
+    - data/MultiClinAI-training+NER_test_bg_v1.2_260318
+    - src/preprocess.py
+    outs:
+    - data/testing_all_150
+  testing-data-nl:
+    cmd: uv run src/preprocess.py testing -m 150 -l nl
+    deps:
+    - data/MultiClinAI-training+NER_test_bg_v1.2_260318
+    - src/preprocess.py
+    outs:
+    - data/testing_nl_150
+  training-data-all:
+    cmd: uv run src/preprocess.py training -m 150 -r 0
+    deps:
+    - data/MultiClinAI-training_data_v1.1-260225
+    - src/preprocess.py
+    outs:
+    - data/training_all_150
+  training-data-nl:
+    cmd: uv run src/preprocess.py training -m 150 -r 0 -j -l nl
+    deps:
+    - data/MultiClinAI-training_data_v1.1-260225
+    - src/preprocess.py
+    outs:
+    - data/training_nl_150
+    - data/training_nl_150.json
+  training-data-nlsynth:
+    cmd: uv run src/preprocess.py training -m 150 -s data/ann_gpt -r 0 -j -l nl
+    deps:
+    - data/MultiClinAI-training_data_v1.1-260225
+    - data/ann_gpt
+    - src/preprocess.py
+    outs:
+    - data/training_nl+synth_150
+    - data/training_nl+synth_150.json
+  fitting-data-all:
+    cmd: uv run src/preprocess.py training -m 150 -o data/fitting
+    deps:
+    - data/MultiClinAI-training_data_v1.1-260225
+    - src/preprocess.py
+    outs:
+    - data/fitting_all_150
+  fitting-data-nl:
+    cmd: uv run src/preprocess.py training -m 150 -l nl -o data/fitting
+    deps:
+    - data/MultiClinAI-training_data_v1.1-260225
+    - src/preprocess.py
+    outs:
+    - data/fitting_nl_150
+  fitting-data-nlsynth:
+    cmd: uv run src/preprocess.py training -m 150 -s data/ann_gpt -l nl -o data/fitting
+    deps:
+    - data/MultiClinAI-training_data_v1.1-260225
+    - data/ann_gpt
+    - src/preprocess.py
+    outs:
+    - data/fitting_nl+synth_150
