@@ -53,3 +53,35 @@ The main script for training is `./src/main.py`. The main difference with finetu
 ### Predicting
 
 The main script for predicting is `./src/predict.py`. See `./cfg/predict*.example` for configuration files, and `./scripts/predict*.sh` for example calls.
+
+## Models
+
+The finetuned models for the following systems are available on HuggingFace:
+
+* 'all_xlmrb': xlm-roberta-base finetuned on all seven languages: <https://huggingface.co/CLTL-VUAmsterdam/multiClinNER26-xlmrb>
+* 'med_nl': MedRoBERTa.nl finetuned on Dutch: <https://huggingface.co/CLTL-VUAmsterdam/multiClinNER26-medroberta.nl>
+
+## Citation
+
+If use the code our models presented here, please cite:
+
+```
+@inproceedings{arnoult-etal-2026-lotusorchid,
+    title = "{L}otus{O}rchid at {\#}{SMM}4{H}{--}{H}ea{RD} 2026: Fitting pretrained encoders for {D}utch medical data",
+    author = "Arnoult, Sophie  and
+      Chen, Shutao  and
+      Vossen, Piek",
+    editor = "Lopez-Garcia, Guillermo  and
+      Gonzalez-Hernandez, Graciela",
+    booktitle = "Proceedings of the 11th Social Media Mining for Health Research and Applications ({SMM}4{H}-{H}ea{RD} 2026) Workshop and Shared Tasks",
+    month = jul,
+    year = "2026",
+    address = "San Diego, United States",
+    publisher = "Association for Computational Linguistics",
+    url = "https://aclanthology.org/2026.smm4h-1.23/",
+    doi = "10.18653/v1/2026.smm4h-1.23",
+    pages = "139--145",
+    ISBN = "979-8-89176-432-3",
+    abstract = "This paper presents our submission to MultiClinAI{'}s NER subtask for {\#}SMM4H-HeaRD 2026. We focus on the questions 1) which Language Model represents the clinical notes best and 2) which annotations can help training these models. To get answers for these questions, we follow a token-based classification approach with pretrained encoder language models, where we compare models that were pretrained on generic data against medical data, and on a single language, Dutch, against many languages. In addition, we present two data-augmented systems: one with data from the other languages of the workshop for multilingual training, and one with synthetic annotations."
+}
+```
