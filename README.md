@@ -63,7 +63,7 @@ The finetuned models for the following systems are available on HuggingFace:
 
 ## Citation
 
-If use the code our models presented here, please cite:
+If use the code or the models presented here, please cite:
 
 ```
 @inproceedings{arnoult-etal-2026-lotusorchid,
